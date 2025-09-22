@@ -5,9 +5,144 @@
         <meta http-equiv="x-ua-compatible" content="ie=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>MP1</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     </head>
     <body>
-        <h1>Hello World! Welcome to MP1!</h1>
-        <img src="assets/image.jpg">
-    </body>
+        
+        <!-- navigation bar -->
+        <nav class="navigation-bar" id="navigation-bar">
+            <div class="navigation-content"> 
+                <div class="logo">Larry's Homepage</div>
+                <ul class="navigation-menu">
+                    <li> <a href="#introduction" class="navigation-link">Intro</a> </li>
+                    <li> <a href="#career" class="navigation-link">Career</a> </li>
+                    <li> <a href="#fun" class="navigation-link">For Fun</a> </li>  
+                </ul> 
+            </div> 
+            <div class="progress-bar" id="progress-bar"></div> 
+        </nav>
+
+        <!-- introduction section -->
+        <section class="section introduction-section" id="introduction"> 
+            <!-- video from https://www.pexels.com/search/videos/4k%20wallpaper/ -->
+            <video class="introduction-video" autoplay muted loop>
+                <source src="assets/ocean.mp4" type="video/mp4">
+            </video>
+            <div class="container"> 
+                <div class="introduction-content"> 
+                    <h1 class="introduction-title">Hello, This is Larry</h1>
+                    <p class="introduction-subsection">I am a MCS student at UIUC. I am passionate to build AI agents!</p>
+                    <div class="social-links"> 
+                        <a href="https://www.linkedin.com/in/larry-liao-7194b11bb/" class="social-icon"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://github.com/larryliao28" class="social-icon"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div> 
+            </div> 
+
+        </section>
+
+
+        <!-- Career section --> 
+        <section class="section career-section" id="career">  
+            <div class="container"> 
+                <h2 class = "section-title">My Career Jouney</h2>
+                <div class="carousel" id="carousel">
+                    <div class="carousel-container">
+                        <div class="carousel-slides" id="carousel-slides">
+                            <div class="carousel-slide">
+                                <h3>Computer Science</h3> 
+                                <p>My foundation in computer science spans algorithms, data structures, and systems. I've developed expertise in multiple programming languages including Python, Java, and JavaScript. </p>
+                            </div>
+                            <div class="carousel-slide">
+                                <h3>AI & Data Science</h3>
+                                <p>Diving deep into artificial intelligence and machine learning, I work with neural networks, natural language processing, and data analytics.</p>
+                            </div>
+                            <div class="carousel-slide">
+                                <h3>Professional Experience</h3>
+                                <p>Through internships and projects, I've gained hands-on experience in software development, collaborating in teams, and delivering production-ready applications. I'm always seeking new opportunities to grow and contribute.</p>
+                            </div> 
+                        </div>
+                    </div>
+                    <button class = "carousel-navigation previous" onclick="nextSlide(-1)">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <button class = "carousel-navigation next" onclick="nextSlide(1)">
+                        <i class="fa-solid fa-arrow-right"></i> 
+                    </button>
+
+                </div>            
+            </div>
+
+        </section>  
+
+        <!-- fun section --> 
+        <section class="section fun-section" id="fun">  
+            <div class="container"> 
+                <h2 class = "section-title">For Fun</h2>
+                <div class="fun-grid">
+                    
+                    <div class="fun-item" onclick="openModal('badminton')">
+                        <i class="fa-solid fa-person-running"></i>
+                        <h3>Badminton</h3>
+                    </div>
+                    <div class="fun-item" onclick="openModal('gym')">
+                        <i class="fa-solid fa-heart"></i> 
+                        <h3>Fitness</h3>
+                    </div>
+                    <div class="fun-item" onclick="openModal('music')">
+                        <i class="fa-solid fa-music"></i>
+                        <h3>Music</h3>
+                    </div>
+                    <div class="fun-item" onclick="openModal('anime')">
+                        <i class="fa-solid fa-tv"></i>
+                        <h3>Anime</h3>
+                    </div>
+                    <div class="fun-item" onclick="openModal('cooking')">
+                        <i class="fa-solid fa-utensils"></i>
+                        <h3>Cooking</h3>
+                    </div>
+                    <div class="fun-item" onclick="openModal('party')">
+                        <i class="fa-solid fa-people-arrows"></i> 
+                        <h3>Social Life</h3> 
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- footer section -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3></i> Affiliation</h3>
+                    <p>University of Illinois at Urbana-Champaign</p>
+                </div>
+                <div class="footer-divider"></div>
+                <div class="footer-section">
+                    <h3> Contact</h3>
+                    <p>Phone: (123) 456-8901</p>
+                </div>
+                <div class="footer-divider"></div>
+                <div class="footer-section">
+                    <h3>Email</h3>
+                    <p>larryl3@illinois.edu</p> 
+                    <div class="footer-icons">
+                    </div>
+                </div>
+            </div>
+    </footer>
+
+    <!-- section that stores the output when click open the modal image -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div id="modal-body"> 
+
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script> 
+
+
+</body>   
 </html>

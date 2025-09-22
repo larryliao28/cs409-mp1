@@ -1,1 +1,397 @@
 /* Your SCSS here. */
+
+
+/*scss feature: variables */ 
+:root {
+    --transition-speed: 0.3s; 
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+} 
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6; 
+    color: #333;
+}
+
+/* Navigation Bar Styles */
+.navigation-bar {
+    position: fixed;
+    width: 100%; 
+    top: 0;
+    left: 0;
+    background: rgba($color: grey, $alpha: 1.0);
+    backdrop-filter: blur(10px);
+    height: 80px;
+    z-index: 1000;
+    /* transiton for background change */ 
+    transition: all var(--transition-speed) ease;  
+}
+
+.navigation-bar.scrolled {
+    height: 60px;
+}
+
+.navigation-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 2em;
+}
+
+.logo {
+    font-size: 2.0em;
+    font-weight: bold;
+    color:  #ecf0f1;
+    /* transiton for background change */
+    transition: font-size var(--transition-speed) ease;  
+}
+
+.navigation-bar.scrolled .logo {
+    font-size: 1.6em;
+}
+
+.navigation-menu {
+    display: flex;
+    list-style: none;
+    gap: 1.5em;
+}
+
+.navigation-link {
+    color: #ecf0f1;
+    text-decoration: none; 
+    font-size: 1.1em;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: all var(--transition-speed) ease;
+}
+
+.navigation-bar.scrolled .navigation-link {
+    font-size: 0.9em;
+}
+
+
+.navigation-link:hover,
+.navigation-link.active {
+    color: rgba(0,0,0,0.50); 
+    background: rgba($color: black, $alpha: 0.2);
+
+}
+
+.progress-bar {
+    position: absolute;
+    background: rgba($color: black, $alpha: 0.8);
+    height: 2px;
+}
+
+/*Section*/ 
+.section {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    align-items: center; /*vertical centering*/  
+    justify-content: center; 
+    position:relative;   
+}
+
+.container{
+    width: 100%;
+    max-width: 1200px;
+    text-align: center;
+    padding: 0 2em;
+}
+
+
+
+
+/* Introduction Section with Video Background */
+.introduction-section {
+    background: linear-gradient(135deg, blue, lightblue);
+    color: white;
+    position: relative;  
+}
+
+.introduction-content {
+    position: relative;
+    z-index: 2;
+}
+
+.introduction-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    z-index: 1; 
+    opacity: 0.7; 
+}
+
+.intro-content {
+    position: relative;
+    z-index: 2;
+}
+
+.introduction-title {
+    font-size: 3.5em;
+    margin-bottom: 1em;
+}
+
+.introduction-subsection {
+    font-size: 1.5em;
+    margin-bottom: 2em;
+    opacity: 0.9;
+}
+
+.social-links {
+    display: flex;
+    gap: 1.5em;
+    justify-content: center;
+    margin-bottom: 2em;
+}
+
+.social-icon {
+    color: black;
+    font-size: 1.8em;
+    transition: all 0.3s ease;
+}
+
+
+/* Career Section */
+// https://www.pexels.com/photo/snow-capped-mountain-peak-at-sunrise-33921380/
+.career-section { 
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('../assets/mountain.jpg');
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.section-title {
+    font-size: 2.5em;
+    margin-bottom: 1em;
+    margin-top: 1em;
+    text-align: center;
+}
+
+.carousel {
+    position: relative; 
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0px 80px;
+    
+}
+
+.carousel-container {
+    position: relative; 
+    overflow: hidden; 
+    // border-radius: 5px;
+    box-shadow: 0 20px 30px rgba(0,0,0,0.5);
+}
+
+.carousel-slides {
+    display: flex;
+    transition: transform 0.5s ease; 
+}
+
+.carousel-slide { 
+    min-width: 100%; 
+    padding: 2em; 
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px); 
+    border: 1px solid rgba(255,255,255,1);
+}
+
+.carousel-slide h3 {
+    font-size: 2rem;
+    margin-bottom: 0.8em;
+}
+
+.carousel-slide p {
+    font-size: 1rem;   
+}
+
+.carousel-navigation { 
+    position: absolute; 
+    top: 50%;
+    transform: translateY(-50%);
+    transition: all var(--transition-speed) ease;
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+    z-index: 1000;
+    cursor: pointer;
+    border: 1px solid white;
+    border-radius: 50%; 
+    color: black;
+    width: 30px;
+    font-size: 1.6rem; 
+    
+}
+
+.carousel-navigation:hover {
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.4);
+}
+
+.carousel-navigation.previous {
+    left: 65px;
+}
+
+.carousel-navigation.next {
+    right: 65px;
+}
+
+
+
+/* Fun Section */
+// https://www.pexels.com/photo/photo-of-xbox-controller-1365795/ 
+.fun-section {
+    background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+    //background-image: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0)), url('../assets/river.jpg');
+    background-attachment: fixed;
+    background-size: cover;
+    color: hsl(0, 0%, 20%); 
+    padding: 3em 0; 
+
+    //scss nesting
+    .fun-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); 
+        gap: 2em; 
+    }
+}
+
+//move this up to show the nesting features of scss
+// .fun-grid {
+//     display: grid; 
+//     grid-template-columns: repeat(3, 1fr); 
+//     gap: 2em; 
+// }
+
+.fun-item {
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border: 2px solid transparent;
+    padding: 1.5em;
+    cursor: pointer;
+}
+
+
+.fun-item:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.30);
+    border-color: #3498db;
+}
+
+/* Footer */
+.footer {
+    background: rgba($color: grey, $alpha: 1.0);
+    color: black;
+    padding: 1.5rem 0 1rem; 
+    font-size: 12px;
+
+} 
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.footer-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+}
+
+.footer-divider {
+    width: 2px;
+    height: 55px;
+    background: black;
+    margin: 0 2rem;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    z-index: 2000;
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%; 
+    background: rgba(0, 0, 0, 0.8); 
+    animation: fadeIn 0.3s ease; 
+}
+
+.modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    position: relative;
+    background: white; 
+    padding: 1em;
+    border-radius: 5px;
+    max-width: 500px;
+    width: 90%; 
+    animation: slideUp 0.5s ease; 
+}
+
+.modal-img {
+    text-align: center;
+    margin-bottom: 1em;
+    font-size: 2em;
+}
+
+.modal-title {
+    text-align: center; 
+    margin-bottom: 1rem;
+    color: black;
+}
+
+.close-modal {
+    position: absolute;
+    cursor: pointer;
+    top: 5px;
+    right: 15px;
+    font-size: 2em;
+    background: none;
+    border: none;
+}
+
+/*Animations */
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(100px);
+    }
+    to {
+        opacity: 1; 
+        transform: translateY(0);
+    }
+}
+      
